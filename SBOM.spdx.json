@@ -1,0 +1,206 @@
+{
+  "SPDXID": "SPDXRef-DOCUMENT",
+  "spdxVersion": "SPDX-2.3",
+  "creationInfo": {
+    "created": "2026-04-15T07:18:22Z",
+    "creators": [
+      "Organization: NXP"
+    ],
+    "licenseListVersion": "3.26"
+  },
+  "name": "LA9310 linux host driver software-la12xx-sdk4.0",
+  "dataLicense": "CC0-1.0",
+  "hasExtractedLicensingInfos": [
+    {
+      "name": "Xmlproc License",
+      "licenseId": "LicenseRef-9ceb3350-2beb-485a-abf1-3a87135af740",
+      "extractedText": "xmlproc License\n===============\n\nPermission to use, copy, modify, and distribute this software and its\ndocumentation for any purpose and without fee is hereby granted, provided that\nthe above copyright notice appear in all copies and that modified copies are\nclearly marked as such.\n\nLARS MARIUS GARSHOL DISCLAIMS ALL WARRANTIES WITH REGARD TO THIS SOFTWARE,\nINCLUDING ALL IMPLIED WARRANTIES OF MERCHANTABILITY AND FITNESS, IN NO EVENT\nSHALL LARS MARIUS GARSHOL BE LIABLE FOR ANY SPECIAL, INDIRECT OR CONSEQUENTIAL\nDAMAGES OR ANY DAMAGES WHATSOEVER RESULTING FROM LOSS OF USE, DATA OR PROFITS,\nWHETHER IN AN ACTION OF CONTRACT, NEGLIGENCE OR OTHER TORTIOUS ACTION, ARISING\nOUT OF OR IN CONNECTION WITH THE USE OR PERFORMANCE OF THIS SOFTWARE."
+    }
+  ],
+  "documentNamespace": "https://nxp.com/spdx/f8dc10af-3f41-4d1a-9ff0-ffd9222d2d40",
+  "packages": [
+    {
+      "SPDXID": "SPDXRef-package-f8dc10af-3f41-4d1a-9ff0-ffd9222d2d40",
+      "name": "LA9310 linux host driver software",
+      "versionInfo": "la12xx-sdk4.0",
+      "licenseConcluded": "(GPL-2.0-or-later)",
+      "licenseDeclared": "(GPL-2.0-or-later)",
+      "downloadLocation": "https://github.com/nxp-qoriq/la93xx_host_sw.git",
+      "originator": "Organization: LA9310 linux host driver software",
+      "supplier": "NOASSERTION",
+      "externalRefs": [],
+      "filesAnalyzed": false
+    },
+    {
+      "SPDXID": "SPDXRef-package-f8dc10af-3f41-4d1a-9ff0-ffd9222d2d40---4588fca3-ac7b-4392-8a89-9459254012d8",
+      "name": "DPDK",
+      "versionInfo": "v25.03-rc1",
+      "licenseConcluded": "BSD-3-Clause",
+      "licenseDeclared": "BSD-3-Clause",
+      "homepage": "https://www.dpdk.org",
+      "downloadLocation": "NOASSERTION",
+      "originator": "Organization: dpdk",
+      "supplier": "NOASSERTION",
+      "externalRefs": [
+        {
+          "referenceCategory": "OTHER",
+          "referenceLocator": "8b09dca8-80ee-4567-beba-4c65f085f652",
+          "referenceType": "BlackDuck-ComponentOrigin"
+        },
+        {
+          "referenceCategory": "SECURITY",
+          "referenceLocator": "cpe:2.3:a:dpdk:data_plane_development_kit:25.03:rc1:*:*:*:*:*:*",
+          "referenceType": "cpe23Type"
+        },
+        {
+          "referenceCategory": "SECURITY",
+          "referenceLocator": "cpe:2.3:a:dpdk:dpdk:25.03:rc1:*:*:*:*:*:*",
+          "referenceType": "cpe23Type"
+        },
+        {
+          "referenceCategory": "SECURITY",
+          "referenceLocator": "cpe:2.3:o:dpdk:dpdk:25.03:rc1:*:*:*:*:*:*",
+          "referenceType": "cpe23Type"
+        },
+        {
+          "referenceCategory": "PACKAGE-MANAGER",
+          "referenceLocator": "pkg:github/dpdk/dpdk@v25.03-rc1",
+          "referenceType": "purl"
+        }
+      ],
+      "filesAnalyzed": false
+    },
+    {
+      "SPDXID": "SPDXRef-package-f8dc10af-3f41-4d1a-9ff0-ffd9222d2d40---f80eafd8-039c-4699-991c-1c0466a0d2ab",
+      "name": "microsoft/PowerToys",
+      "versionInfo": "v0.11.0",
+      "licenseConcluded": "MIT",
+      "licenseDeclared": "MIT",
+      "downloadLocation": "NOASSERTION",
+      "originator": "Organization: microsoft",
+      "supplier": "NOASSERTION",
+      "externalRefs": [
+        {
+          "referenceCategory": "OTHER",
+          "referenceLocator": "6cb6bfdf-8075-4c9f-9da6-2937b00a9884",
+          "referenceType": "BlackDuck-ComponentOrigin"
+        },
+        {
+          "referenceCategory": "PACKAGE-MANAGER",
+          "referenceLocator": "pkg:github/microsoft/powertoys@v0.11.0",
+          "referenceType": "purl"
+        }
+      ],
+      "filesAnalyzed": false
+    },
+    {
+      "SPDXID": "SPDXRef-package-f8dc10af-3f41-4d1a-9ff0-ffd9222d2d40---17e0ff71-6e83-4fe2-8407-a94048f495ab",
+      "name": "rizonesoft/Notepad3",
+      "versionInfo": "RC_5.18.1003.1309",
+      "licenseConcluded": "(BSD-2-Clause AND BSD-3-Clause AND LicenseRef-9ceb3350-2beb-485a-abf1-3a87135af740)",
+      "licenseDeclared": "(BSD-2-Clause AND BSD-3-Clause AND LicenseRef-9ceb3350-2beb-485a-abf1-3a87135af740)",
+      "homepage": "https://www.rizonesoft.com/downloads/notepad3/",
+      "downloadLocation": "NOASSERTION",
+      "originator": "Organization: rizonesoft",
+      "supplier": "NOASSERTION",
+      "externalRefs": [
+        {
+          "referenceCategory": "OTHER",
+          "referenceLocator": "57612558-6936-468a-b00b-3240cee772b6",
+          "referenceType": "BlackDuck-ComponentOrigin"
+        },
+        {
+          "referenceCategory": "SECURITY",
+          "referenceLocator": "cpe:2.3:a:rizonesoft:notepad3:5.18.1003.1309:*:*:*:*:*:*:*",
+          "referenceType": "cpe23Type"
+        },
+        {
+          "referenceCategory": "PACKAGE-MANAGER",
+          "referenceLocator": "pkg:github/rizonesoft/notepad3@RC_5.18.1003.1309",
+          "referenceType": "purl"
+        }
+      ],
+      "filesAnalyzed": false
+    },
+    {
+      "SPDXID": "SPDXRef-package-f8dc10af-3f41-4d1a-9ff0-ffd9222d2d40---4671c83e-a8a3-4892-b8b3-40363e2b186e",
+      "name": "Tabby-ssh",
+      "versionInfo": "v1.0.67",
+      "licenseConcluded": "MIT",
+      "licenseDeclared": "MIT",
+      "homepage": "https://tabby.sh",
+      "downloadLocation": "NOASSERTION",
+      "originator": "Organization: eugeny",
+      "supplier": "NOASSERTION",
+      "externalRefs": [
+        {
+          "referenceCategory": "OTHER",
+          "referenceLocator": "054ee171-d68d-4f96-9feb-bdcf0c8faee0",
+          "referenceType": "BlackDuck-ComponentOrigin"
+        },
+        {
+          "referenceCategory": "PACKAGE-MANAGER",
+          "referenceLocator": "pkg:github/eugeny/tabby@v1.0.67",
+          "referenceType": "purl"
+        }
+      ],
+      "filesAnalyzed": false
+    },
+    {
+      "SPDXID": "SPDXRef-package-f8dc10af-3f41-4d1a-9ff0-ffd9222d2d40---50b3b013-4cc0-483e-aebd-c14e8b821e01",
+      "name": "xtrx_lms7002m",
+      "versionInfo": "0.0.0+git.20171206",
+      "licenseConcluded": "Apache-2.0",
+      "licenseDeclared": "Apache-2.0",
+      "homepage": "http://xtrx.io",
+      "downloadLocation": "NOASSERTION",
+      "originator": "Organization: opensuse",
+      "supplier": "NOASSERTION",
+      "externalRefs": [
+        {
+          "referenceCategory": "OTHER",
+          "referenceLocator": "00163ff1-8b7f-4b20-93b2-c5022eb6bc6d",
+          "referenceType": "BlackDuck-ComponentOrigin"
+        },
+        {
+          "referenceCategory": "PACKAGE-MANAGER",
+          "referenceLocator": "pkg:rpm/opensuse/xtrx_lms7002m@0.0.0%2Bgit.20171206-1.1?arch=x86_64",
+          "referenceType": "purl"
+        }
+      ],
+      "filesAnalyzed": false
+    }
+  ],
+  "relationships": [
+    {
+      "spdxElementId": "SPDXRef-DOCUMENT",
+      "relationshipType": "DESCRIBES",
+      "relatedSpdxElement": "SPDXRef-package-f8dc10af-3f41-4d1a-9ff0-ffd9222d2d40"
+    },
+    {
+      "spdxElementId": "SPDXRef-package-f8dc10af-3f41-4d1a-9ff0-ffd9222d2d40",
+      "relationshipType": "CONTAINS",
+      "relatedSpdxElement": "SPDXRef-package-f8dc10af-3f41-4d1a-9ff0-ffd9222d2d40---17e0ff71-6e83-4fe2-8407-a94048f495ab"
+    },
+    {
+      "spdxElementId": "SPDXRef-package-f8dc10af-3f41-4d1a-9ff0-ffd9222d2d40",
+      "relationshipType": "CONTAINS",
+      "relatedSpdxElement": "SPDXRef-package-f8dc10af-3f41-4d1a-9ff0-ffd9222d2d40---4588fca3-ac7b-4392-8a89-9459254012d8"
+    },
+    {
+      "spdxElementId": "SPDXRef-package-f8dc10af-3f41-4d1a-9ff0-ffd9222d2d40",
+      "relationshipType": "CONTAINS",
+      "relatedSpdxElement": "SPDXRef-package-f8dc10af-3f41-4d1a-9ff0-ffd9222d2d40---4671c83e-a8a3-4892-b8b3-40363e2b186e"
+    },
+    {
+      "spdxElementId": "SPDXRef-package-f8dc10af-3f41-4d1a-9ff0-ffd9222d2d40",
+      "relationshipType": "CONTAINS",
+      "relatedSpdxElement": "SPDXRef-package-f8dc10af-3f41-4d1a-9ff0-ffd9222d2d40---50b3b013-4cc0-483e-aebd-c14e8b821e01"
+    },
+    {
+      "spdxElementId": "SPDXRef-package-f8dc10af-3f41-4d1a-9ff0-ffd9222d2d40",
+      "relationshipType": "CONTAINS",
+      "relatedSpdxElement": "SPDXRef-package-f8dc10af-3f41-4d1a-9ff0-ffd9222d2d40---f80eafd8-039c-4699-991c-1c0466a0d2ab"
+    }
+  ]
+}
