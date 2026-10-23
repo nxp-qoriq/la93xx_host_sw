@@ -14,6 +14,13 @@
 
 #include <la9310_modinfo.h>
 
+/* LA9310_DEV_NAME_PREFIX is defined in the NXP-tree la9310_host_if.h.
+ * On RFNM builds neither header tree defines it; supply the RFNM driver
+ * device name prefix so la9310_modem_info can open /dev/shiva<n>. */
+#ifndef LA9310_DEV_NAME_PREFIX
+#define LA9310_DEV_NAME_PREFIX  "shiva"
+#endif
+
 int modem_id = 0;
 int stats;
 
@@ -33,7 +40,7 @@ void print_usage_message(void)
 
 void validate_cli_args(int argc, char *argv[])
 {
-	int strsize, opt;
+	int opt;
 
 	if (argc < 2)
 		return;
@@ -154,8 +161,6 @@ void print_modem_info(int id)
 
 int main(int argc, char *argv[])
 {
-	int i = 0;
-
 	/* Validate CLI Args */
 	validate_cli_args(argc, argv);
 

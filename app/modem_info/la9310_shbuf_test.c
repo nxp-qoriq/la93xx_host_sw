@@ -19,6 +19,13 @@
 #include <sys/time.h>
 #include "la9310_modinfo.h"
 
+/* LA9310_DEV_NAME_PREFIX is defined in the NXP-tree la9310_host_if.h.
+ * On RFNM builds neither header tree defines it; supply the RFNM driver
+ * device name prefix so this tool can open /dev/shiva<n>. */
+#ifndef LA9310_DEV_NAME_PREFIX
+#define LA9310_DEV_NAME_PREFIX  "shiva"
+#endif
+
 long long find_time_diff(struct timeval *diff,
 		struct timeval *end_time,
 		struct timeval *start_time
