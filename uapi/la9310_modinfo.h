@@ -8,6 +8,14 @@
 #include <la9310_host_if.h>
 
 #define LA9310_MODINFO_DEVNAME_PREFIX  "la9310"
+
+/* LA9310_DEV_NAME_PREFIX is defined in the NXP-tree la9310_host_if.h.
+ * On RFNM builds neither header tree defines it; supply the RFNM driver
+ * device name prefix so userspace tools can open /dev/shiva<n>. */
+#ifndef LA9310_DEV_NAME_PREFIX
+#define LA9310_DEV_NAME_PREFIX  "shiva"
+#endif
+
 #define LA9310_MODINFO_MAGIC    'R'
 
 typedef struct modinfo_addrmap {
