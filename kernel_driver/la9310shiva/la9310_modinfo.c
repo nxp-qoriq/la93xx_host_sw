@@ -50,29 +50,89 @@ extern int modem_rf_data_size;
 #define la9310_MODINFO_MINOR_CNT 1
 #define LA9310_BOARD_NAME "imx8mp-rfnm"
 
+/*
+ * Return true if [offset, offset + size) lies inside [base, base + len).
+ * len is rounded up to a full page: the DMA buffers are allocated with
+ * kzalloc() and own the whole tail page, and userspace mmap() lengths are
+ * always page multiples.
+ */
+static bool la9310_mmap_in_region(phys_addr_t offset, size_t size,
+				  u64 base, u64 len)
+{
+	u64 end;
+
+	if (!base || !len)
+		return false;
+	end = base + PAGE_ALIGN(len);
+	if (offset + size < offset)
+		return false;
+	return (offset >= base) && (offset + size <= end);
+}
+
+/*
+ * mmap() on /dev/shiva<N> gives userspace access to the driver memory
+ * regions without /dev/mem, so the host tools work with
+ * CONFIG_STRICT_DEVMEM=y. The file offset is the host physical address
+ * reported by IOCTL_LA93XX_MODINFO_GET.
+ *
+ * Allowed regions:
+ *   - scratch DMA buffer (host phys and DMA address), cached
+ *   - IQFLOOD DMA buffer (host phys and DMA address), cached
+ *   - PCIe BARs (CCSR, TCML, TCMU), uncached
+ */
 static int la9310_modinfo_mmap(struct file *filp, struct vm_area_struct *vma)
 {
-	int rc;
+	int rc, i;
 	struct la9310_dev *la9310_dev = filp->private_data;
 	phys_addr_t offset = (phys_addr_t)vma->vm_pgoff << PAGE_SHIFT;
 	size_t size = vma->vm_end - vma->vm_start;
+	const char *region = NULL;
+	static const int bars[] = {
+		LA9310_MEM_REGION_CCSR,
+		LA9310_MEM_REGION_TCML,
+		LA9310_MEM_REGION_TCMU,
+	};
 
+	if (!la9310_dev)
+		return -EINVAL;
 
-	if (!la9310_dev) {
+	if (la9310_mmap_in_region(offset, size, scratch_buf_host_phys_addr,
+				  scratch_buf_size) ||
+	    la9310_mmap_in_region(offset, size, scratch_buf_phys_addr,
+				  scratch_buf_size)) {
+		region = "scratch";
+	} else if (la9310_mmap_in_region(offset, size, iq_mem_host_addr,
+					 iq_mem_size) ||
+		   la9310_mmap_in_region(offset, size, iq_mem_addr,
+					 iq_mem_size)) {
+		region = "iqflood";
+	}
+
+	if (region) {
+		vma->vm_page_prot = pgprot_cached(vma->vm_page_prot);
+	} else {
+		for (i = 0; i < ARRAY_SIZE(bars); i++) {
+			struct la9310_mem_region_info *r =
+				&la9310_dev->mem_regions[bars[i]];
+
+			if (la9310_mmap_in_region(offset, size, r->phys_addr,
+						  r->size)) {
+				region = "bar";
+				vma->vm_page_prot =
+					pgprot_noncached(vma->vm_page_prot);
+				break;
+			}
+		}
+	}
+
+	if (!region) {
+		dev_dbg(la9310_dev->dev, "mmap %llx:%zx rejected\n",
+			(u64)offset, size);
 		return -EINVAL;
 	}
 
-	dev_dbg(la9310_dev->dev, "request to mmap %llx:%lx\n", offset, size);
-
-	if ((offset >= scratch_buf_phys_addr) &&
-		((offset + size) <= scratch_buf_phys_addr +
-					scratch_buf_size)) {
-		vma->vm_page_prot = pgprot_cached(vma->vm_page_prot);
-		dev_dbg(la9310_dev->dev,
-			"request to mmap %llx:%lx marked cacheable\n",
-			offset, size);
-	} else
-		return -EINVAL;
+	dev_dbg(la9310_dev->dev, "mmap %llx:%zx %s\n", (u64)offset, size,
+		region);
 
 	rc = remap_pfn_range(vma, vma->vm_start, vma->vm_pgoff, size,
 				vma->vm_page_prot);
